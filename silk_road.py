@@ -117,24 +117,21 @@ def travel_days(from_town, to_town):
 
 
 def show_map(player):
-    """Draw the route as a vertical map inside a box."""
+    """Draw the route as a 2D map with Ala-Too Square in the centre."""
     section("Route map")
-    rows = []
-    last = len(TOWNS) - 1
-    for i, town in enumerate(TOWNS):
-        if town == player["town"]:
-            rows.append(f"> {town}  (you are here)")
-        else:
-            rows.append(f"  {town}")
-        if i < last:
-            days = travel_days(town, TOWNS[i + 1])
-            rows.append("  |")
-            rows.append(f"  | {days} day(s)")
+    rows = [
+        "[Dordoi]==[Osh Bazaar]",
+        " " * 15 + "|",
+        " " * 10 + "[Ala-Too Square]==[Alamedin]",
+        " " * 33 + "|",
+        " " * 28 + "[Orto-Sai]",
+    ]
     print("+" + "-" * (WIDTH - 2) + "+")
     for row in rows:
         box_line(row)
+    box_line("")
+    box_line(f"You are at: {player['town']}")
     print("+" + "-" * (WIDTH - 2) + "+")
-
 
 # ---------- Prices and input ----------
 
